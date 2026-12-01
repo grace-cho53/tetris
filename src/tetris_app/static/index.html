@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <title>BLOCK//FALL — Tetris</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Block Fall 홈"><span class="brand-mark">▦</span><span>BLOCK<span class="brand-slash">//</span>FALL</span></a>
+      <div class="top-actions"><span class="live-indicator"><i></i> ARCADE MODE</span><button class="icon-button" id="help-button" aria-label="조작법 보기">?</button></div>
+    </header>
+    <section class="intro"><p class="eyebrow">CLASSIC • ENDLESS • YOUR BEST</p><h1>한 칸씩, <span>끝까지.</span></h1><p class="subtitle">블록을 쌓고, 라인을 지우고, 기록을 갱신하세요.</p></section>
+    <section class="game-layout" aria-label="테트리스 게임">
+      <aside class="side-panel left-panel">
+        <div class="panel-label">SCORE</div><div class="score-value" id="score">000000</div>
+        <div class="divider"></div>
+        <div class="stat-row"><span>BEST</span><strong id="high-score">000000</strong></div>
+        <div class="stat-row"><span>LEVEL</span><strong id="level">01</strong></div>
+        <div class="stat-row"><span>LINES</span><strong id="lines">00</strong></div>
+        <div class="mini-label hold-label">블록 보관 <span>HOLD</span></div>
+        <div class="preview-box hold-box"><canvas id="hold-canvas" width="128" height="96" aria-label="보관 블록"></canvas><span class="empty-hold" id="empty-hold">비어 있음</span></div>
+        <button class="restart-button" id="restart-button">↻ <span>새 게임</span><kbd>R</kbd></button>
+        <button class="pause-button" id="pause-button" aria-label="일시정지">Ⅱ <span>일시정지</span><kbd>P</kbd></button>
+        <button class="panel-help-button" id="hold-help-button" type="button">? <span>조작법</span></button>
+      </aside>
+      <div class="board-wrap">
+        <div class="board-frame"><canvas id="game-canvas" width="300" height="600" aria-label="테트리스 게임 보드"></canvas>
+          <div class="game-overlay" id="game-overlay"><div class="overlay-card"><div class="overlay-kicker" id="overlay-kicker">READY?</div><h2 id="overlay-title">게임 시작</h2><p id="overlay-copy">첫 블록을 내려놓고 플레이를 시작하세요.</p><button class="primary-button" id="overlay-action">플레이 시작 <span>→</span></button></div></div>
+        </div>
+        <div class="board-footer"><span><i class="key-dot"></i> 조작 준비 완료</span><span>10 × 20 GRID</span></div>
+      </div>
+      <aside class="side-panel right-panel">
+        <div class="mini-label">다음 블록 <span>NEXT</span></div>
+        <div class="preview-box next-box"><canvas id="next-canvas" width="128" height="330" aria-label="다음 블록 미리보기"></canvas></div>
+        <p class="next-hint">미리 보고 다음 수를 준비하세요.</p>
+        <div class="quick-controls"><span><kbd>←</kbd><kbd>→</kbd> 이동</span><span><kbd>↑</kbd> 회전</span><span><kbd>SPACE</kbd> 하드 드롭</span></div>
+      </aside>
+    </section>
+    <section class="touch-controls" aria-label="터치 조작">
+      <div class="touch-row"><button data-action="left" aria-label="왼쪽">←</button><button data-action="rotate" aria-label="회전">↻</button><button data-action="right" aria-label="오른쪽">→</button><button data-action="hold" aria-label="블록 보관">보관</button></div>
+      <div class="touch-row"><button data-action="down" aria-label="소프트 드롭">↓<small>내리기</small></button><button class="drop-button" data-action="drop" aria-label="하드 드롭">⬇<small>하드 드롭</small></button><button data-action="pause" aria-label="일시정지">Ⅱ<small>일시정지</small></button></div>
+    </section>
+    <footer class="page-footer"><span>BLOCK//FALL <span class="muted">— CLASSIC TETRIS</span></span><button id="footer-help">조작법 및 팁</button><span class="muted">PLAY AT YOUR OWN PACE</span></footer>
+  </main>
+  <dialog id="help-dialog" class="help-dialog"><form method="dialog"><button class="close-button" aria-label="닫기">×</button><p class="eyebrow">QUICK GUIDE</p><h2>조작 방법</h2><div class="guide-grid"><div><kbd>←</kbd> <kbd>→</kbd><span>좌우 이동</span></div><div><kbd>↑</kbd> / <kbd>X</kbd><span>시계 방향 회전</span></div><div><kbd>Z</kbd></div><span class="guide-explain">반시계 방향 회전</span><div><kbd>↓</kbd><span>누르는 동안 소프트 드롭</span></div><div><kbd>SPACE</kbd><span>하드 드롭</span></div><div><kbd>C</kbd> / <kbd>SHIFT</kbd><span>블록 보관 (홀드): 현재 블록을 보관하고, 다음에 사용할 블록으로 교체합니다. 게임 진행 중 한 번만 쓸 수 있고, 블록을 내려놓으면 다시 사용할 수 있습니다.</span></div><div><kbd>P</kbd> / <kbd>ESC</kbd><span>일시정지 / 계속</span></div><div><kbd>R</kbd><span>새 게임</span></div></div><p class="dialog-note">블록을 보관한 뒤에는 다시 보관할 수 없습니다. 블록을 하나 내려놓으면 보관 기능이 다시 활성화됩니다.</p></form></dialog>
+  <script src="/static/game.js" defer></script>
+</body>
+</html>
